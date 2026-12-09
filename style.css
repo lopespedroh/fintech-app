@@ -1,0 +1,445 @@
+/* =================================================================
+   1. CONFIGURAÇÕES GERAIS DA PÁGINA
+   ================================================================= */
+* {
+    box-sizing: border-box; /* Garante que bordas e espaçamentos não estiquem os blocos */
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fonte limpa e moderna */
+    background-color: #f8fafc; /* Fundo cinza bem clarinho para destacar os cards brancos */
+    color: #1e293b; /* Cor padrão dos textos */
+    line-height: 1.5;
+}
+
+/* =================================================================
+   2. ESTRUTURA RESPONSIVA (Celular vs Computador)
+   ================================================================= */
+.layout-container {
+    display: flex;
+    flex-direction: column; /* No celular, o menu fica em cima e o conteúdo embaixo */
+    min-height: 100vh;
+}
+
+/* Regra aplicada apenas em telas maiores que 768px (Tablets e Computadores) */
+@media (min-width: 768px) {
+    .layout-container {
+        flex-direction: row; /* Coloca o menu na lateral esquerda e o conteúdo na direita */
+    }
+}
+
+/* =================================================================
+   3. MENU LATERAL E LOGOTIPO
+   ================================================================= */
+.sidebar {
+    width: 100%;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+    .sidebar {
+        width: 260px; /* Largura fixa do menu no computador */
+        border-bottom: none;
+        border-right: 1px solid #e2e8f0;
+    }
+}
+
+.logo-area {
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.logo-box {
+    width: 32px;
+    height: 32px;
+    background-color: #1d4ed8; /* Azul principal da marca */
+    color: #ffffff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.logo-text {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.logo-text span {
+    color: #2563eb;
+}
+
+.nav-menu {
+    padding: 16px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto; /* Permite rolar o menu para o lado no celular */
+}
+
+@media (min-width: 768px) {
+    .nav-menu {
+        flex-direction: column; /* Empilha os botões um abaixo do outro no computador */
+    }
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #64748b;
+    font-weight: 500;
+    font-size: 14px;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.nav-item:hover {
+    background-color: #f8fafc;
+    color: #0f172a;
+}
+
+/* Estilo do botão da página atual (Início) */
+.nav-item.active {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    font-weight: 600;
+}
+
+/* =================================================================
+   4. ÁREA PRINCIPAL E CABEÇALHO
+   ================================================================= */
+.main-content {
+    flex: 1;
+    padding: 24px;
+    max-width: 1280px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .main-content {
+        padding: 32px;
+    }
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+@media (min-width: 640px) {
+    .header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.header p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #ffffff;
+    padding: 8px 16px;
+    border-radius: 9999px;
+    border: 1px solid #e2e8f0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    align-self: flex-start;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    background-color: #10b981; /* Bolinha verde de status ativo */
+    border-radius: 50%;
+}
+
+/* =================================================================
+   5. CARDS DE RESUMO FINANCEIRO (4 Colunas)
+   ================================================================= */
+.summary-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 coluna no celular */
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+@media (min-width: 640px) {
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 colunas em tablets */
+    }
+}
+
+@media (min-width: 1024px) {
+    .summary-grid {
+        grid-template-columns: repeat(4, 1fr); /* 4 colunas lado a lado no computador */
+    }
+}
+
+.card {
+    background-color: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+
+.card-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.card-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-top: 8px;
+}
+
+/* Cores semânticas para valores positivos, negativos e investimentos */
+.text-green { color: #059669; }
+.text-red { color: #e11d48; }
+.text-blue { color: #2563eb; }
+
+.badge {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.badge-green { background-color: #ecfdf5; color: #059669; }
+.badge-blue { background-color: #eff6ff; color: #2563eb; }
+.badge-gray { color: #94a3b8; padding-left: 0; }
+
+/* =================================================================
+   6. CARTÕES DE CRÉDITO E TRANSFERÊNCIA RÁPIDA (PIX)
+   ================================================================= */
+.middle-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+@media (min-width: 1024px) {
+    .middle-grid {
+        grid-template-columns: 2fr 1fr; /* Os cartões ocupam 2/3 da tela e o Pix 1/3 */
+    }
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.btn-link {
+    background: none;
+    border: none;
+    color: #2563eb;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.cards-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+@media (min-width: 640px) {
+    .cards-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.credit-card {
+    padding: 24px;
+    border-radius: 16px;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 190px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Degradê azul exclusivo do cartão Gold */
+.cartao-gradiente-azul {
+    background: linear-gradient(135deg, #1d4ed8 0%, #0f172a 100%);
+}
+
+.cartao-escuro {
+    background-color: #0f172a;
+}
+
+.cc-top, .cc-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.cc-bottom {
+    align-items: flex-end;
+    font-size: 12px;
+}
+
+.cc-small {
+    font-size: 10px;
+    text-transform: uppercase;
+    opacity: 0.75;
+}
+
+.cc-limit {
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+.cc-number {
+    font-family: monospace;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+/* Campos do formulário de Pix */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 6px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-input:focus {
+    border-color: #2563eb;
+}
+
+.btn-primary {
+    width: 100%;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+}
+
+/* =================================================================
+   7. TABELA DE EXTRATO E MOVIMENTAÇÕES
+   ================================================================= */
+.table-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+}
+
+.table-header {
+    padding: 24px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th {
+    background-color: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+    text-transform: uppercase;
+    padding: 16px 24px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+td {
+    padding: 16px 24px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+}
+
+.text-right {
+    text-align: right;
+}
+
+/* Etiquetas coloridas das categorias */
+.pill {
+    padding: 4px 10px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.pill-green { background-color: #ecfdf5; color: #047857; }
+.pill-blue { background-color: #eff6ff; color: #1d4ed8; }
+.pill-amber { background-color: #fffbeb; color: #b45309; }

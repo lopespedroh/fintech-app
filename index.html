@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Configurações básicas de caracteres e adaptação para telas de celular (responsividade) -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINTECH.APP - Visão Geral</title>
+    
+    <!-- Chamada do framework Tailwind CSS via CDN (conforme solicitado na atividade) -->
+    <script src="https://tailwindcss.com"></script>
+    
+    <!-- Conexão com o nosso arquivo CSS separado para estilização personalizada e segurança offline -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- Container principal que organiza o Menu Lateral e o Conteúdo -->
+    <div class="layout-container flex flex-col md:flex-row min-h-screen">
+
+        <!-- =================================================================
+             1. MENU LATERAL (No computador fica à esquerda; no celular vira barra no topo)
+             ================================================================= -->
+        <aside class="sidebar w-full md:w-64 bg-white border-b md:border-r border-slate-200">
+            <!-- Logotipo da Fintech -->
+            <div class="logo-area p-6 flex items-center gap-3 border-b border-slate-100">
+                <div class="logo-box">F</div>
+                <span class="logo-text">FINTECH<span>.APP</span></span>
+            </div>
+
+            <!-- Links de navegação do sistema -->
+            <nav class="nav-menu p-4 flex md:flex-col gap-2">
+                <a href="#" class="nav-item active"><span>📊</span> Início</a>
+                <a href="#" class="nav-item"><span>💸</span> Extrato</a>
+                <a href="#" class="nav-item"><span>💳</span> Meus Cartões</a>
+                <a href="#" class="nav-item"><span>📈</span> Investimentos</a>
+                <a href="#" class="nav-item"><span>🔒</span> Segurança e Biometria</a>
+            </nav>
+        </aside>
+
+        <!-- =================================================================
+             2. ÁREA DE CONTEÚDO PRINCIPAL (Onde ficam os dados financeiros)
+             ================================================================= -->
+        <main class="main-content flex-1 p-6 md:p-8 max-w-7xl mx-auto w-full">
+            
+            <!-- Cabeçalho da página com saudação e status da conta -->
+            <header class="header flex justify-between items-center mb-8">
+                <div>
+                    <h1>Visão Geral</h1>
+                    <p>Bem-vindo de volta, Pedro Henrique!</p>
+                </div>
+                <!-- Indicador de conta ativa -->
+                <div class="status-badge">
+                    <span class="status-dot"></span>
+                    <span>Conta Digital Ativa • Ag 0001</span>
+                </div>
+            </header>
+
+            <!-- =================================================================
+                 3. CARDS DE RESUMO FINANCEIRO (Grid de 4 colunas no PC, 1 no celular)
+                 ================================================================= -->
+            <section class="summary-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <!-- Card 1: Saldo -->
+                <div class="card">
+                    <p class="card-label">Saldo Disponível</p>
+                    <h2 class="card-value">R$ 5.240,50</h2>
+                    <span class="badge badge-green">+12,5% este mês</span>
+                </div>
+
+                <!-- Card 2: Entradas -->
+                <div class="card">
+                    <p class="card-label">Receitas (Entradas)</p>
+                    <h2 class="card-value text-green">R$ 8.450,00</h2>
+                    <span class="badge badge-gray">Atualizado hoje</span>
+                </div>
+
+                <!-- Card 3: Saídas -->
+                <div class="card">
+                    <p class="card-label">Despesas (Saídas)</p>
+                    <h2 class="card-value text-red">R$ 3.209,50</h2>
+                    <span class="badge badge-gray">Fatura atual inclusa</span>
+                </div>
+
+                <!-- Card 4: Investimentos -->
+                <div class="card">
+                    <p class="card-label">Total Investido</p>
+                    <h2 class="card-value text-blue">R$ 14.800,00</h2>
+                    <span class="badge badge-blue">Rendimento 102% CDI</span>
+                </div>
+            </section>
+
+            <!-- =================================================================
+                 4. SEÇÃO INTERMEDIÁRIA: MEUS CARTÕES E TRANSFERÊNCIA RÁPIDA (PIX)
+                 ================================================================= -->
+            <section class="middle-grid grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                
+                <!-- Bloco da Esquerda: Exibição dos Cartões -->
+                <div class="card">
+                    <div class="section-header">
+                        <h3 class="section-title">Meus Cartões</h3>
+                        <button type="button" class="btn-link">+ Novo Cartão</button>
+                    </div>
+
+                    <div class="cards-row">
+                        <!-- Cartão Físico (Azul Gradiente) -->
+                        <div class="credit-card cartao-gradiente-azul">
+                            <div class="cc-top">
+                                <div>
+                                    <p class="cc-small">Limite Disponível</p>
+                                    <p class="cc-limit">R$ 4.500,00</p>
+                                </div>
+                                <span style="font-weight: bold; opacity: 0.8;">GOLD</span>
+                            </div>
+                            <div class="cc-number">4532 •••• •••• 8890</div>
+                            <div class="cc-bottom">
+                                <div>
+                                    <p class="cc-small">Titular</p>
+                                    <p style="font-weight: 600;">PEDRO H A LOPES</p>
+                                </div>
+                                <div>
+                                    <p class="cc-small">Validade</p>
+                                    <p style="font-weight: 600;">11/30</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cartão Virtual (Preto/Escuro) -->
+                        <div class="credit-card cartao-escuro">
+                            <div class="cc-top">
+                                <div>
+                                    <p class="cc-small">Cartão Virtual</p>
+                                    <p class="cc-limit">R$ 1.200,00</p>
+                                </div>
+                                <span style="font-weight: bold; color: #22d3ee;">BLACK</span>
+                            </div>
+                            <div class="cc-number" style="color: #cbd5e1;">5120 •••• •••• 1044</div>
+                            <div class="cc-bottom">
+                                <div>
+                                    <p class="cc-small">Titular</p>
+                                    <p style="font-weight: 600;">PEDRO H A LOPES</p>
+                                </div>
+                                <div>
+                                    <p class="cc-small">Validade</p>
+                                    <p style="font-weight: 600;">08/29</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bloco da Direita: Formulário de Pix Rápido -->
+                <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <h3 class="section-title" style="margin-bottom: 6px;">Transferência Rápida</h3>
+                        <p style="font-size: 12px; color: #64748b; margin-bottom: 20px;">Envie dinheiro instantaneamente via Pix.</p>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Chave Pix ou CPF</label>
+                            <input type="text" placeholder="Digite a chave de destino" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Valor (R$)</label>
+                            <input type="text" placeholder="0,00" class="form-input" style="font-weight: 600;">
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-primary">Enviar Transferência</button>
+                </div>
+
+            </section>
+
+            <!-- =================================================================
+                 5. TABELA DE EXTRATO (Últimas movimentações da conta)
+                 ================================================================= -->
+            <section class="table-card">
+                <div class="table-header">
+                    <h3 class="section-title">Transações Recentes</h3>
+                    <span style="font-size: 12px; color: #64748b;">Últimos 7 dias</span>
+                </div>
+                
+                <!-- Wrapper que permite rolar a tabela para o lado em telas muito pequenas -->
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Descrição</th>
+                                <th>Categoria</th>
+                                <th>Data</th>
+                                <th class="text-right">Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Linha 1: Entrada de dinheiro -->
+                            <tr>
